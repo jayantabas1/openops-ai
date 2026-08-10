@@ -1,0 +1,39 @@
+identify_and_organize_the_task:
+  description: >
+    Identify and organize the business documents available in the {directory} directory.
+    Use the available directory-reading tool to inspect the directory. Determine what
+    files are available, group them by likely document type, and provide a clear list of
+    documents that should be analyzed by the document analyst. Do not modify or delete
+    any files.
+  expected_output: >
+    A structured list of available business documents, including each file name, its
+    likely document type, and a brief description of what should be analyzed.
+  agent: business_operations_manager
+
+read_the_business_documents_task:
+  description: >
+    Read the business documents identified by the previous task and extract important
+    information from them. Identify key facts, people, dates, deadlines, action items,
+    issues, financial information, customer concerns, and other business-relevant
+    details. Do not invent information that is not present in the documents.
+  expected_output: >
+    A structured analysis of the documents containing the extracted facts, people, dates,
+    deadlines, action items, issues, customer concerns, and other relevant business
+    information. Clearly identify the source document for each important piece of
+    information.
+  agent: business_document_analyst
+
+analyze_the_information_extracted_task:
+  description: >
+    Analyze the information extracted from the business documents and identify important
+    trends, risks, priorities, opportunities, and actionable business insights. Clearly
+    distinguish between facts found in the documents and recommendations based on those
+    facts.
+  expected_output: >
+    A structured business operations report containing key findings, important trends,
+    risks, priorities, opportunities, recommended actions, and supporting evidence from
+    the analyzed documents. Clearly separate factual findings from recommendations.
+  agent: business_operations_analyst
+  context:
+    - identify_and_organize_the_task
+    - read_the_business_documents_task
